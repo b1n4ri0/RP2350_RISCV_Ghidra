@@ -1,0 +1,78 @@
+# Implementation of zcb instructions official documentation (https://docs.riscv.org/reference/isa/unpriv/zc.html#Zcb_instructions) 
+
+uimm0506: uimm is cop0606 & cop0505 [ uimm = (cop0505 << 1) | cop0606; ] { local tmp:$(XLEN) = uimm; export tmp; }
+uimm05: uimm is cop0505 [ uimm = cop0505 << 1; ] { local tmp:$(XLEN) = uimm;  export tmp; }
+
+:c.lbu rdc, uimm0506(rs1c) is cop1315=0b100 & cop1012=0b000 & rs1c & uimm0506 & rdc & cop0001=0b00
+{
+    local addr = rs1c + uimm0506;
+    rdc = zext(*:1 addr);
+}
+
+:c.lhu rdc, uimm05(rs1c) is cop1315=0b100 & cop1012=0b001 & rs1c & cop0606=0b0 & uimm05 & rdc & cop0001=0b00
+{
+    local addr = rs1c + uimm05;
+    rdc = zext(*:2 addr);
+}
+
+:c.lh rdc, uimm05(rs1c) is cop1315=0b100 & cop1012=0b001 & rs1c & cop0606=0b1 & uimm05 & rdc & cop0001=0b00
+{
+   local addr = rs1c + uimm05;
+   rdc = sext(*:2 addr);
+}
+
+:c.sb rs2c, uimm0506(rs1c) is cop1315=0b100 & cop1012=0b010 & rs1c & uimm0506 & rs2c & cop0001=0b00
+{
+   local addr = rs1c + uimm0506;
+   *:1 addr = rs2c;
+}
+
+:c.sh rs2c, uimm05(rs1c) is cop1315=0b100 & cop1012=0b011 & rs1c & cop0606=0b0 & uimm05 & rs2c & cop0001=0b00
+{
+   local addr = rs1c + uimm05;
+   *:2 addr = rs2c;
+}
+
+:c.zext.b rsdc is cop1315=0b100 & cop1012=0b111 & rsdc & cop0506=0b11 & cop0204=0b000 & cop0001=0b01
+{
+   rsdc = zext(rsdc:1);
+}
+
+:c.sext.b rsdc is cop1315=0b100 & cop1012=0b111 & rsdc & cop0506=0b11 & cop0204=0b001 & cop0001=0b01
+{
+   rsdc = sext(rsdc:1);
+}
+
+:c.zext.h rsdc is cop1315=0b100 & cop1012=0b111 & rsdc & cop0506=0b11 & cop0204=0b010 & cop0001=0b01
+{
+   rsdc = zext(rsdc:2);
+}
+
+# This implementation of “zext.h” is based on the pack definition made in “riscv.rv32b.sinc” and does not belong to the zcb instruction group. 
+:zext.h rd, rs1 is op2531=0x4 & op2024=0x0 & rs1 & op1214=0x4 & rd & op0006=0x33
+{
+   rd = zext(rs1:2);
+}
+
+
+:c.sext.h rsdc is cop1315=0b100 & cop1012=0b111 & rsdc & cop0506=0b11 & cop0204=0b011 & cop0001=0b01
+{
+   rsdc = sext(rsdc:2);
+}
+
+@ifdef RV64
+:c.zext.w rsdc is cop1315=0b100 & cop1012=0b111 & rsdc & cop0506=0b11 & cop0204=0b100 & cop0001=0b01
+{
+   rsdc = zext(rsdc:4);
+}
+@endif
+
+:c.not rsdc is cop1315=0b100 & cop1012=0b111 & rsdc & cop0506=0b11 & cop0204=0b101 & cop0001=0b01
+{
+   rsdc = ~rsdc;
+}
+
+:c.mul rsdc, rs2c is cop1315=0b100 & cop1012=0b111 & rsdc & cop0506=0b10 & rs2c & cop0001=0b01
+{
+   rsdc = rsdc * rs2c;
+}
