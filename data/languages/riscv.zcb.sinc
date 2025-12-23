@@ -48,13 +48,6 @@ uimm05: uimm is cop0505 [ uimm = cop0505 << 1; ] { local tmp:$(XLEN) = uimm;  ex
    rsdc = zext(rsdc:2);
 }
 
-# This implementation of “zext.h” is based on the pack definition made in “riscv.rv32b.sinc” and does not belong to the zcb instruction group. 
-:zext.h rd, rs1 is op2531=0x4 & op2024=0x0 & rs1 & op1214=0x4 & rd & op0006=0x33
-{
-   rd = zext(rs1:2);
-}
-
-
 :c.sext.h rsdc is cop1315=0b100 & cop1012=0b111 & rsdc & cop0506=0b11 & cop0204=0b011 & cop0001=0b01
 {
    rsdc = sext(rsdc:2);

@@ -15,4 +15,13 @@ define endian=little;
 
 # include placeholder decode for *some* custom instructions
 @include "riscv.custom.sinc"
+
+# b1n4ri0 implementations
+@include "riscv.zba.sinc"
+@include "riscv.zbb.sinc"
+@include "riscv.zbkb.sinc"
+@include "riscv.zbkx.sinc"
+@include "riscv.zbc.sinc"
+@include "riscv.zbs.sinc"
 @include "riscv.zcb.sinc"
+@include "riscv.zcmp.sinc"
