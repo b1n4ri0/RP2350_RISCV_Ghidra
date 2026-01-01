@@ -1,5 +1,7 @@
 define endian=little;
 
+@define HXLEN 4 # custom val for extensions
+
 @define XLEN 8
 @define XLEN2 16
 @define FLEN 8

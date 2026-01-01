@@ -1,5 +1,7 @@
 define endian=little;
 
+@define HXLEN 2 # custom val for extensions
+
 @define XLEN 4
 @define XLEN2 8
 @define FLEN 8
@@ -15,13 +17,3 @@ define endian=little;
 
 # include placeholder decode for *some* custom instructions
 @include "riscv.custom.sinc"
-
-# b1n4ri0 implementations
-@include "riscv.zba.sinc"
-@include "riscv.zbb.sinc"
-@include "riscv.zbkb.sinc"
-@include "riscv.zbkx.sinc"
-@include "riscv.zbc.sinc"
-@include "riscv.zbs.sinc"
-@include "riscv.zcb.sinc"
-@include "riscv.zcmp.sinc"

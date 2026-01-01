@@ -1,9 +1,7 @@
 # Implementation of zbb instructions official documentation (https://docs.riscv.org/reference/isa/unpriv/b-st-ext.html#zbb)
 
 define pcodeop bitmanip_clz;
-define pcodeop bitmanip_clzw;
 define pcodeop bitmanip_ctz;
-define pcodeop bitmanip_ctzw;
 
 :andn rd, rs1, rs2 is op2531=0b0100000 & rs2 & rs1 & op1214=0b111 & rd & op0006=0b0110011
 {
@@ -35,25 +33,6 @@ define pcodeop bitmanip_ctzw;
     rd = popcount(rs1);
 }
 
-# Move to RV64 implementation
-@ifdef RV64
-:cpopw rd, rs1 is op2531=0b0110000 & op2024=0b00010 & rs1 & op1214=0b001 & rd & op0006=0b0011011
-{
-    local rs1_lo:4 = rs1:4;
-    rd = zext(popcount(rs1_lo));
-}
-
-:ctzw rd, rs1 is op2531=0b0110000 & op2024=0b00001 & rs1 & op1214=0b001 & rd & op0006=0b0011011
-{
-    rd = bitmanip_ctzw(rs1);
-}
-
-:clzw rd, rs1 is op2531=0b0110000 & op2024=0b00000 & rs1 & op1214=0b001 & rd & op0006=0b0011011
-{
-    rd = bitmanip_clzw(rs1);
-}
-@endif
-
 :max rd, rs1, rs2 is op2531=0b0000101 & rs2 & rs1 & op1214=0b110 & rd & op0006=0b0110011
 {
     if (rs1 s< rs2) goto <src2>;
@@ -63,7 +42,6 @@ define pcodeop bitmanip_ctzw;
     rd = rs2;
     <done>
 }
-
 
 :maxu rd, rs1, rs2 is op2531=0b0000101 & rs2 & rs1 & op1214=0b111 & rd & op0006=0b0110011
 {
@@ -105,17 +83,19 @@ define pcodeop bitmanip_ctzw;
    rd = sext(rs1:2);
 }
 
-# Encoding RV32
 :zext.h rd, rs1 is op2531=0b0000100 & op2024=0b00000 & rs1 & op1214=0b100 & rd & op0006=0b0110011
 {
    rd = zext(rs1:2);
 }
 
-:orc.b rd, rs1  is op2031=0b001010000111 & rs1 & op1214=0b101 & rd & op0006=0b0010011
+:orc.b rd, rs1 is op2031=0b001010000111 & rs1 & op1214=0b101 & rd & op0006=0b0010011
 {
-    local res0 = zext((rs1 & 0xFF) != 0) * 0xFF;
-    local res1 = zext(((rs1 >> 8) & 0xFF) != 0) * 0xFF;
-    local res2 = zext(((rs1 >> 16) & 0xFF) != 0) * 0xFF;
-    local res3 = zext(((rs1 >> 24) & 0xFF) != 0) * 0xFF;
-    rd = res0 | (res1 << 8) | (res2 << 16) | (res3 << 24);
+    rd = (zext((rs1 & 0xFF) != 0) * 0xFF)| 
+         (zext((rs1 & 0xFF00) != 0) * 0xFF00)| 
+         (zext((rs1 & 0xFF0000) != 0) * 0xFF0000)| 
+         (zext((rs1 & 0xFF000000) != 0) * 0xFF000000)| 
+         (zext((rs1 & 0xFF00000000) != 0) * 0xFF00000000)| 
+         (zext((rs1 & 0xFF0000000000) != 0) * 0xFF0000000000)|
+         (zext((rs1 & 0xFF000000000000) != 0) * 0xFF000000000000)|
+         (zext((rs1 & 0xFF00000000000000) != 0) * 0xFF00000000000000);
 }
