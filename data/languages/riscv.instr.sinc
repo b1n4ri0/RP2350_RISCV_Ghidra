@@ -4,11 +4,10 @@
 @include "riscv.rv32i.sinc"
 @include "riscv.rv32a.sinc"
 @include "riscv.rv32m.sinc"
-@include "riscv.rv32b.sinc"
+@include "riscv.rv32b.sinc" # Ratified implementation
+@include "riscv.rv32c.sinc" # Ratified implementation
 @include "riscv.rv32p.sinc"
 @include "riscv.rv32k.sinc"
-@include "riscv.rv32zc.sinc" # b1n4ri0 impl
-@include "riscv.rv32zb.sinc" # b1n4ri0 impl
 
 @if FPSIZE == "32" || FPSIZE == "64" || FPSIZE == "128"
 @include "riscv.rv32f.sinc"
@@ -27,9 +26,8 @@
 @include "riscv.rv64i.sinc"
 @include "riscv.rv64a.sinc"
 @include "riscv.rv64m.sinc"
-@include "riscv.rv64b.sinc"
+@include "riscv.rv64b.sinc" # Ratified implementation (B+C)
 @include "riscv.rv64p.sinc"
-@include "riscv.rv64zbzc.sinc"   # b1n4ri0 impl
 
 @if FPSIZE == "32" || FPSIZE == "64" || FPSIZE == "128"
 @include "riscv.rv64f.sinc"
